@@ -15,5 +15,5 @@ fn example_works_and_missing_file_fails_without_success_output() {
         .output()
         .expect("run CLI");
     assert_eq!(bad.status.code(), Some(2));
-    assert!(bad.stdout.is_empty());
+    assert_eq!(bad.stdout, b"");
 }
